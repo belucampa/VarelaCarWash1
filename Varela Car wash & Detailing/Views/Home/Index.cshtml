@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    var user = ViewBag.LoggedUser as VarelaCarWash.Models.User;
+}
+
+<!-- Íconos de Bootstrap -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+<!-- Estilos para fondo oscuro -->
+<style>
+    body {
+        background-color: #1e1e1e;
+        color: #f8f9fa;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    h1, p {
+        color: #f8f9fa;
+    }
+
+    .dropdown-menu {
+        background-color: #343a40;
+    }
+
+    .dropdown-item {
+        color: white;
+    }
+
+        .dropdown-item:hover {
+            background-color: #ff5722;
+        }
+</style>
+
+<div class="container mt-5 text-center">
+    <h1>Bienvenido a Varela - Car Wash & Detailing</h1>
+    <p>Reservá tu turno o comprá productos para el cuidado de tu vehículo.</p>
+
+    @if (user != null)
+    {
+        <div class="text-center">
+            <a class="nav-link text-light" asp-controller="Productos" asp-action="Index">
+                <i class="bi bi-box-seam"></i> Productos
+            </a>
+        </div>
+    }
+</div>
